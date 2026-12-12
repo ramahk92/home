@@ -48,6 +48,9 @@ document.querySelectorAll('[data-profile-summary]').forEach(element => {
         li.appendChild(document.createTextNode('. ' + item.title + '. '));
 
         if (item.venue) {
+            if (type === 'conference') {
+                li.appendChild(document.createTextNode('In '));
+            }
             const em = document.createElement('em');
             em.textContent = item.venue;
             li.appendChild(em);
@@ -58,7 +61,9 @@ document.querySelectorAll('[data-profile-summary]').forEach(element => {
             if (item.volume) details.push('Vol. ' + item.volume);
             if (item.issue) details.push('No. ' + item.issue);
         }
-        if (item.pages) details.push('pp. ' + item.pages);
+        if (item.pages) {
+            details.push(/^Article\b/i.test(item.pages) ? item.pages : 'pp. ' + item.pages);
+        }
 
         if (details.length) {
             li.appendChild(document.createTextNode((item.venue ? ', ' : '') + details.join(', ')));
