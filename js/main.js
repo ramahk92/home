@@ -1,3 +1,35 @@
+// ===== Shared profile statistics: single source of truth =====
+// Update these values here only. Every page using data-profile-stat will update automatically.
+const profileStats = Object.freeze({
+    publications: '37',
+    citations: '220+',
+    yearsExperience: '5+',
+    phdStatus: 'Ph.D.',
+    btechProjects: '7',
+    patents: '0'
+});
+
+document.querySelectorAll('[data-profile-stat]').forEach(element => {
+    const key = element.dataset.profileStat;
+    if (Object.prototype.hasOwnProperty.call(profileStats, key)) {
+        element.textContent = profileStats[key];
+    }
+});
+
+document.querySelectorAll('[data-profile-summary]').forEach(element => {
+    element.textContent = profileStats.publications + ' publications and ' +
+        profileStats.citations + ' citations in power systems and control engineering.';
+});
+
+// Publication section counts are derived from the actual list items.
+document.querySelectorAll('[data-publication-list]').forEach(list => {
+    const type = list.dataset.publicationList;
+    const countTarget = document.querySelector('[data-publication-count="' + type + '"]');
+    if (countTarget) {
+        countTarget.textContent = list.querySelectorAll(':scope > .pub-item').length;
+    }
+});
+
 // ===== Navbar: shadow state on scroll (nav itself is always visible — fixes
 // the old bug where it stayed hidden until the user scrolled 60% of the
 // viewport, which meant it never appeared at all on short pages) =====
