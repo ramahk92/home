@@ -21,14 +21,94 @@ document.querySelectorAll('[data-profile-summary]').forEach(element => {
         profileStats.citations + ' citations in power systems and control engineering.';
 });
 
-// Publication section counts are derived from the actual list items.
-document.querySelectorAll('[data-publication-list]').forEach(list => {
-    const type = list.dataset.publicationList;
-    const countTarget = document.querySelector('[data-publication-count="' + type + '"]');
-    if (countTarget) {
-        countTarget.textContent = list.querySelectorAll(':scope > .pub-item').length;
+// ===== Research publications: render from data/publications.json =====
+(function initPublications() {
+    const publicationLists = document.querySelectorAll('[data-publication-list]');
+    if (!publicationLists.length) return;
+
+    function appendAuthors(container, authors) {
+        const names = String(authors || '').split(',').map(name => name.trim()).filter(Boolean);
+        names.forEach((name, index) => {
+            if (index > 0) container.appendChild(document.createTextNode(', '));
+            if (name === 'Ram Kumar') {
+                const strong = document.createElement('strong');
+                strong.textContent = name;
+                container.appendChild(strong);
+            } else {
+                container.appendChild(document.createTextNode(name));
+            }
+        });
     }
-});
+
+    function renderPublication(item, type) {
+        const li = document.createElement('li');
+        li.className = 'pub-item';
+
+        appendAuthors(li, item.authors);
+        li.appendChild(document.createTextNode('. ' + item.title + '. '));
+
+        if (item.venue) {
+            const em = document.createElement('em');
+            em.textContent = item.venue;
+            li.appendChild(em);
+        }
+
+        const details = [];
+        if (type === 'journal') {
+            if (item.volume) details.push('Vol. ' + item.volume);
+            if (item.issue) details.push('No. ' + item.issue);
+        }
+        if (item.pages) details.push('pp. ' + item.pages);
+
+        if (details.length) {
+            li.appendChild(document.createTextNode((item.venue ? ', ' : '') + details.join(', ')));
+        }
+
+        if (item.year) {
+            li.appendChild(document.createTextNode(' (' + item.year + ').'));
+        }
+
+        if (item.doi) {
+            li.appendChild(document.createTextNode(' '));
+            const link = document.createElement('a');
+            link.href = item.doi;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'doi:' + item.doi.replace(/^https?:\/\/doi\.org\//i, '');
+            li.appendChild(link);
+        }
+
+        return li;
+    }
+
+    fetch('data/publications.json', { cache: 'no-cache' })
+        .then(response => {
+            if (!response.ok) throw new Error('Unable to load publications data.');
+            return response.json();
+        })
+        .then(data => {
+            publicationLists.forEach(list => {
+                const type = list.dataset.publicationList;
+                const items = Array.isArray(data[type]) ? [...data[type]] : [];
+                items.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+
+                list.replaceChildren();
+                items.forEach(item => list.appendChild(renderPublication(item, type)));
+
+                const countTarget = document.querySelector('[data-publication-count="' + type + '"]');
+                if (countTarget) countTarget.textContent = items.length;
+            });
+        })
+        .catch(() => {
+            publicationLists.forEach(list => {
+                list.replaceChildren();
+                const errorItem = document.createElement('li');
+                errorItem.className = 'pub-item';
+                errorItem.textContent = 'Publication data could not be loaded.';
+                list.appendChild(errorItem);
+            });
+        });
+})();
 
 // ===== Navbar: shadow state on scroll (nav itself is always visible — fixes
 // the old bug where it stayed hidden until the user scrolled 60% of the
