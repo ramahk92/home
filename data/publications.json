@@ -1,0 +1,184 @@
+{
+  "journal": [
+    {
+      "year": 2021,
+      "title": "Parameter identification for load frequency control using fuzzy FOPID in power system",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "COMPEL",
+      "volume": "40",
+      "issue": "4",
+      "pages": "802-821",
+      "doi": "https://doi.org/10.1108/COMPEL-04-2020-0159"
+    },
+    {
+      "year": 2021,
+      "title": "Order Reduction based on Coulomb's and Franklin's laws Algorithm",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": ""
+    },
+    {
+      "year": 2023,
+      "title": "A state-of-the-art survey of model order reduction techniques for large-scale coupled dynamical systems",
+      "authors": "Ram Kumar, D. Ezhilarasi",
+      "venue": "International Journal of Dynamics and Control",
+      "volume": "11",
+      "issue": "2",
+      "pages": "900-916",
+      "doi": "https://doi.org/10.1007/s40435-022-00985-7"
+    },
+    {
+      "year": 2023,
+      "title": "A novel load frequency control of multi area non-reheated thermal power plant using fuzzy PID cascade controller",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "Sādhanā",
+      "volume": "48",
+      "issue": "",
+      "pages": "Article 25",
+      "doi": "https://doi.org/10.1007/s12046-022-02071-2"
+    },
+    {
+      "year": 2023,
+      "title": "A new order abatement method based on Atom search optimization",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "International Journal of Dynamics and Control",
+      "volume": "11",
+      "issue": "4",
+      "pages": "1704-1717",
+      "doi": "https://doi.org/10.1007/s40435-022-01094-1"
+    },
+    {
+      "year": 2024,
+      "title": "Review and analysis of model order reduction techniques for high-dimensional complex systems",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "Microsystem Technologies",
+      "volume": "30",
+      "issue": "9",
+      "pages": "1177-1190",
+      "doi": "https://doi.org/10.1007/s00542-023-05605-8"
+    },
+    {
+      "year": 2025,
+      "title": "A new hybrid approach based on fuzzy logic and optimization for load frequency control",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "International Journal of Modelling and Simulation",
+      "volume": "45",
+      "issue": "6",
+      "pages": "2062-2071",
+      "doi": "https://doi.org/10.1080/02286203.2024.2315327"
+    },
+    {
+      "year": 2025,
+      "title": "Development of new framework for order abatement and control design strategy",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "Proceedings of the Institution of Mechanical Engineers, Part I",
+      "volume": "239",
+      "issue": "2",
+      "pages": "303-314",
+      "doi": "https://doi.org/10.1177/09596518241271853"
+    },
+    {
+      "year": 2025,
+      "title": "Order reduction of Large Scale LTI Systems using Particle Swarm Optimization",
+      "authors": "Priyajit Dash, Ram Kumar, Sunil Sharma, Balaji Prasad Padhi",
+      "venue": "JETIR",
+      "volume": "12",
+      "issue": "6",
+      "pages": "521-526",
+      "doi": ""
+    }
+  ],
+  "conference": [
+    {
+      "year": 2020,
+      "title": "Controller design strategies for load frequency control in power system",
+      "authors": "Ram Kumar, Afzal Sikander",
+      "venue": "SoCTA 2018",
+      "pages": "1315-1328",
+      "doi": "https://doi.org/10.1007/978-981-15-0751-9_120"
+    },
+    {
+      "year": 2022,
+      "title": "Actuator Selection for Lower Limb Exoskeleton Prototype Design for Paraplegic Patients",
+      "authors": "Ram Kumar, R. Shriharshinii, M. Nitteesh, V. G. Yashwanth Kumar, D. Ezhilarasi",
+      "venue": "ICAARS 2022",
+      "pages": "187-194",
+      "doi": ""
+    },
+    {
+      "year": 2023,
+      "title": "Atomic orbital search optimization based fractional order PID controller for 4 DoF lower limb exoskeleton",
+      "authors": "Ram Kumar, Yogesh Bothara, D. Ezhilarasi, K. Mohanavelu",
+      "venue": "PICC 2023",
+      "pages": "1-6",
+      "doi": "https://doi.org/10.1109/PICC57976.2023.10142336"
+    },
+    {
+      "year": 2023,
+      "title": "Adaptive backstepping control of 2-DOF helicopter system under parametric uncertainty",
+      "authors": "Md Imtiyaz Uddin, Rahul Kumar Sharma, Ram Kumar, D. Ezhilarasi",
+      "venue": "PICC 2023",
+      "pages": "1-6",
+      "doi": "https://doi.org/10.1109/PICC57976.2023.10142491"
+    },
+    {
+      "year": 2025,
+      "title": "Enhanced Automatic Generation Control in Multi-Area Power Systems Using Aquila Optimization Tuned PID Controller",
+      "authors": "Ram Kumar, Rajesh Kumar Dutta, Aman Kumar, Abhishek Kumar Pandey",
+      "venue": "NCRAECC 2025",
+      "pages": "1-6",
+      "doi": ""
+    },
+    {
+      "year": 2025,
+      "title": "IoT Enabled Smart Irrigation System for Efficient Water Resource Management",
+      "authors": "Ram Kumar, Ashish Kumar, Jyoti Kumar, Love Kumar, Abhishek Kumar",
+      "venue": "NCRAECC 2025",
+      "pages": "1-4",
+      "doi": ""
+    },
+    {
+      "year": 2026,
+      "title": "Modeling and Simulation of Solar Powered EV Charging Circuit for Smart Grid Integration in G2V and V2G Modes",
+      "authors": "Ram Kumar, Vimal Singh Bisht, Priyajit Dash, Sunil Sharma, Subhendu Sekhar Sahoo, Rishav Kumar Gupta",
+      "venue": "ODICON 2026",
+      "pages": "1-5",
+      "doi": "https://doi.org/10.1109/ODICON66687.2026.11470801"
+    },
+    {
+      "year": 2026,
+      "title": "Order Reduction Based on Archimedes Optimization Algorithm",
+      "authors": "Ram Kumar, Navneet Joshi, Priyajit Dash, Sunil Sharma, Subhendu Sekhar Sahoo, Jyoti Kumar",
+      "venue": "ODICON 2026",
+      "pages": "1-5",
+      "doi": "https://doi.org/10.1109/ODICON66687.2026.11470624"
+    },
+    {
+      "year": 2026,
+      "title": "A New Meta-heuristic Approach for Reduced Order Modeling of Complex SISO Systems based on Ali Baba and Forty Thieves Algorithm",
+      "authors": "Ram Kumar, Priyajit Dash, D. Ezhilarasi, Kumar Debi Prasad, Md Rizwan Khan, Jyoti Kumar",
+      "venue": "EPREC 2026",
+      "pages": "1-6",
+      "doi": "https://doi.org/10.1109/EPREC66546.2026.11412053"
+    },
+    {
+      "year": 2026,
+      "title": "A New Framework for Model Order Reduction in SISO and MIMO Systems",
+      "authors": "Priyajit Dash, Ram Kumar, Sunil Sharma, Sajjan Singh",
+      "venue": "IEEE MPCON 2026",
+      "pages": "7-12",
+      "doi": "https://doi.org/10.1109/MPCON69668.2026.11508523"
+    },
+    {
+      "year": 2026,
+      "title": "Robust Reduced Order Model and Controller Design for High Order Systems Using Honey Badger Optimization",
+      "authors": "Priyajit Dash, Ram Kumar, Sunil Sharma, Sajjan Singh",
+      "venue": "IEEE MPCON 2026",
+      "pages": "580-584",
+      "doi": "https://doi.org/10.1109/MPCON69668.2026.11508331"
+    }
+  ]
+}
