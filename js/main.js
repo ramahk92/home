@@ -15,6 +15,15 @@ function closeMenu() {
     document.getElementById('navLinks').classList.remove('open');
 }
 
+// Security hardening: bind interactions from JavaScript instead of inline HTML handlers.
+const mobileMenuButton = document.querySelector('.mobile-menu-btn');
+if (mobileMenuButton) {
+    mobileMenuButton.addEventListener('click', toggleMenu);
+}
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
 // ===== Highlight the current page in the nav (replaces the old scroll-spy
 // logic, which only worked for in-page anchors and broke once the site was
 // split into separate pages) =====
@@ -52,6 +61,11 @@ function closeMenu() {
     }
 
     window.changeSlide = (dir) => { goToSlide(current + dir); resetAutoRotate(); };
+
+    const previousButton = document.querySelector('.slide-arrow.prev');
+    const nextButton = document.querySelector('.slide-arrow.next');
+    if (previousButton) previousButton.addEventListener('click', () => window.changeSlide(-1));
+    if (nextButton) nextButton.addEventListener('click', () => window.changeSlide(1));
 
     function resetAutoRotate() {
         clearInterval(autoTimer);
