@@ -89,6 +89,16 @@
       "issue": "6",
       "pages": "521-526",
       "doi": ""
+    },
+    {
+      "year": 2026,
+      "title": "Load Frequency Control of Single Area Multi-Source Power System Using Atom Search Optimized Higher Order Sliding Mode Controller",
+      "authors": "Ram Kumar, K. Suryanarayana Rao, Jyoti Kumar, Love Kumar, Rishav Kumar Gupta, Priyajit Dash, Sunil Sharma",
+      "venue": "International Journal of Artificial Intelligence and Machine Learning",
+      "volume": "6",
+      "issue": "3",
+      "pages": "1705-1714",
+      "doi": "https://doi.org/10.51483/IJAIML.2914"
     }
   ],
   "conference": [
@@ -168,7 +178,7 @@
       "year": 2026,
       "title": "A New Framework for Model Order Reduction in SISO and MIMO Systems",
       "authors": "Priyajit Dash, Ram Kumar, Sunil Sharma, Sajjan Singh",
-      "venue": "IEEE MPCON 2026",
+      "venue": "2026 IEEE Madhya Pradesh Section Conference (MPCON)",
       "pages": "7-12",
       "doi": "https://doi.org/10.1109/MPCON69668.2026.11508523"
     },
@@ -176,9 +186,25 @@
       "year": 2026,
       "title": "Robust Reduced Order Model and Controller Design for High Order Systems Using Honey Badger Optimization",
       "authors": "Priyajit Dash, Ram Kumar, Sunil Sharma, Sajjan Singh",
-      "venue": "IEEE MPCON 2026",
+      "venue": "2026 IEEE Madhya Pradesh Section Conference (MPCON)",
       "pages": "580-584",
       "doi": "https://doi.org/10.1109/MPCON69668.2026.11508331"
+    },
+    {
+      "year": 2026,
+      "title": "Application of Teaching-Learning Based Optimization for Order Reduction of SISO Systems",
+      "authors": "Ram Kumar, Priyajit Dash, Love Kumar, Sunil Sharma, Subhendu Sekhar Sahoo, Rishav Kumar Gupta",
+      "venue": "2026 IEEE 2nd International Conference on Renewable Energy and Sustainable E-Mobility (RESEM)",
+      "pages": "1-6",
+      "doi": "https://doi.org/10.1109/RESEM70152.2026.11721677"
+    },
+    {
+      "year": 2026,
+      "title": "Design and Performance Analysis of an Automatic Voltage Regulator Using Atom Search Optimized PID Controller",
+      "authors": "Ram Kumar, Keshav Kumar, Tanishq Kumar, Sajjan Singh, Priyajit Dash, Karan Kumar",
+      "venue": "2026 IEEE 2nd International Conference on Renewable Energy and Sustainable E-Mobility (RESEM)",
+      "pages": "1-6",
+      "doi": "https://doi.org/10.1109/RESEM70152.2026.11721946"
     }
   ]
 }
