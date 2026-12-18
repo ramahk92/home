@@ -247,6 +247,9 @@ if (contactForm) {
         const status = document.getElementById('formStatus');
         const btn = this.querySelector('.btn-submit');
 
+        // Prevent duplicate submissions.
+        if (btn.disabled) return;
+
         const name = document.getElementById('cf-name').value.trim();
         const email = document.getElementById('cf-email').value.trim();
         const subject = document.getElementById('cf-subject').value;
@@ -265,12 +268,39 @@ if (contactForm) {
             return;
         }
 
+        // Retain the existing honeypot as an additional check.
+        if (this.querySelector('[name="botcheck"]')?.checked) {
+            status.className = 'form-status error';
+            status.textContent = 'Unable to submit the form.';
+            return;
+        }
+
+        // Fail closed if CAPTCHA is unavailable or incomplete.
+        const captchaResponse = this.querySelector(
+            '[name="h-captcha-response"]'
+        );
+
+        if (!window.hcaptcha || !captchaResponse) {
+            status.className = 'form-status error';
+            status.textContent =
+                'Security verification is unavailable. Please reload the page or email directly.';
+            return;
+        }
+
+        if (!captchaResponse.value.trim()) {
+            status.className = 'form-status error';
+            status.textContent =
+                'Please complete the security verification before sending your message.';
+            return;
+        }
+
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
         status.className = 'form-status';
 
         try {
             const formData = new FormData(this);
+            formData.set('h-captcha-response', captchaResponse.value);
             formData.set('subject', 'New Contact [' + subject + '] — Prof. Ram Kumar');
 
             const res = await fetch('https://api.web3forms.com/submit', {
@@ -279,7 +309,7 @@ if (contactForm) {
             });
             const data = await res.json();
 
-            if (data.success) {
+            if (res.ok && data.success) {
                 status.className = 'form-status success';
                 status.textContent = 'Thank you, ' + name + '! Your message has been sent successfully.';
                 this.reset();
@@ -290,6 +320,18 @@ if (contactForm) {
             status.className = 'form-status error';
             status.textContent = 'Something went wrong. Please email directly at ramahk92@geckhagaria.org.in';
         } finally {
+            // CAPTCHA tokens must not be reused after a submission attempt.
+            captchaResponse.value = '';
+            try {
+                if (window.hcaptcha &&
+                    typeof window.hcaptcha.reset === 'function') {
+                    window.hcaptcha.reset();
+                }
+            } catch {
+                // Keep the submit button usable even if reset fails.
+                // The empty token prevents submission until reverified.
+            }
+
             btn.disabled = false;
             btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
         }

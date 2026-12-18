@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-src 'none'; upgrade-insecure-requests">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com/client/script.js https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Contact Mr. Ram Kumar, Assistant Professor, Department of Electrical Engineering, Government Engineering College, Khagaria.">
     <title>Contact Me — Mr. Ram Kumar</title>
@@ -43,7 +43,7 @@
     <section id="contact">
         <div class="container">
             <div class="contact-form-wrapper reveal">
-                <form id="contactForm" novalidate>
+                <form id="contactForm" method="POST" novalidate>
                     <!-- Web3Forms access key — replace YOUR_ACCESS_KEY with the key from https://web3forms.com -->
                     <input type="hidden" name="access_key" value="dea35a7d-a72d-4743-9766-60b85183429b">
                     <input type="hidden" name="subject" value="New Contact Form Submission — Prof. Ram Kumar">
@@ -77,8 +77,14 @@
                             <textarea id="cf-message" name="message" placeholder="Write your message here…" required></textarea>
                         </div>
                     </div>
+                    <div class="form-group full">
+                        <div class="h-captcha"
+                             data-captcha="true"
+                             data-theme="light"
+                             data-size="compact"></div>
+                    </div>
                     <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
-                    <div class="form-status" id="formStatus"></div>
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
                 </form>
             </div>
         </div>
@@ -113,5 +119,6 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
